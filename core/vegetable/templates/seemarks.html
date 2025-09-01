@@ -1,0 +1,23 @@
+{% extends 'head.html' %} {% block start %}
+
+<h1 style="text-align: center" class="mt-5">studnet Records</h1>
+
+<div class="container mt-5">
+
+    <h3> Rank : {{queryset.first.Student.report_card.first.student_rank}}</h3>
+    <h3> date of result : {{queryset.first.Student.report_card.first.date_of_report_card}}</h3>
+    <h3>total marks : {{total_marks.total_marks}}</h3>
+    <table class="table mt-5 table-striped" border="1px">
+        <tbody>
+            {% for marks in queryset %}
+            <tr>
+                <td>{{marks.subject.subject_name}}</td>
+                <td>{{marks.marks}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table> 
+
+
+
+    {% endblock %}

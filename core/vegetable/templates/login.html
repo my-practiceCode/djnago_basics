@@ -1,0 +1,45 @@
+{% extends 'head.html' %} {% block start %}
+
+<h1 style="text-align: center">login</h1>
+
+<div class="container mt-5">
+  <form
+    class="col-6 mx-auto card p-3 shadow-lg"
+    method="post"
+    enctype="multipart/form-data"
+  >
+    {% if messages %}
+    <div class="alert alert-danger" role="alert">
+        <ul class="messages">
+            {% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>
+                {{ message }}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+  {% endif %}
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="exampleInputEmail1" class="form-label">enter name:</label>
+      <input
+        name="username"
+        type="text"
+        class="form-control"
+      />
+    </div>
+    <div class="mb-3">
+      <label for="exampleInputPassword1" class="form-label">enter password:</label
+      >
+       <input
+        name="password"
+        type="password"
+        class="form-control"
+      />
+    </div>
+    <p>do not have account ? <a href="/register">register</a></p>
+    <button type="submit" class="btn btn-success">login</button>
+  </form>
+</div>
+
+{% endblock %}

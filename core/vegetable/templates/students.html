@@ -1,0 +1,101 @@
+{% extends 'head.html' %} {% block start %}
+
+<h1 style="text-align: center" class="mt-5">studnet Records</h1>
+
+<div class="container mt-5">
+
+    {% if messages %}
+    <div class="alert alert-danger" role="alert">
+        <ul class="messages">
+            {% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}" {% endif %}>
+                {{ message }}
+                </li>
+                {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <form method="get">
+        <div class="row">
+            <div class="col-md-5">
+                <div class="form-group">
+                    <label for="filter_by">Search By</label>
+                    <select class="form-control" id="filter_by" name="filter_by">
+                        <option value="name">Student Name</option>
+                        <option value="email">Email</option>
+                        <option value="id">Student ID</option>
+                        <option value="department">Department</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <label for="search">Search</label>
+                <input type="text" class="form-control" id="search" name="search" placeholder="Enter search text">
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+                <button class="btn btn-primary w-100" type="submit">Search</button>
+            </div>
+        </div>
+    </form>
+
+
+    <table class="table mt-5 table-striped" border="1px">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">student_id</th>
+                <th scope="col">name</th>
+                <th scope="col">email</th>
+                <th scope="col">age</th>
+                <th scope="col">Department</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for student in queryset %}
+            <tr>
+                <td>{{ forloop.counter }}</td>
+                <td>
+                    <a href="{% url 'see_marks' student.student_id %}">{{student.student_id}}</a>
+                </td>
+                <td>{{student.student_name}}</td>
+                <td>{{student.student_email}}</td>
+                <td>{{student.student_age}}</td>
+                <td>{{student.department.department}}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <nav aria-label="Page navigation example">
+        <ul class="pagination">
+            {% if queryset.has_previous %}
+            <li class="page-item">
+                <a class="page-link" href="?page=1">&laquo; First</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ queryset.previous_page_number }}">Previous</a>
+            </li>
+            {% endif %}
+
+            <li class="page-item disabled">
+                <a class="page-link">
+                    Page {{ queryset.number }} of {{ queryset.paginator.num_pages }}
+                </a>
+            </li>
+
+            {% if queryset.has_next %}
+            <li class="page-item">
+                <a class="page-link" href="?page={{ queryset.next_page_number }}">Next</a>
+            </li>
+            <li class="page-item">
+                <a class="page-link" href="?page={{ queryset.paginator.num_pages }}">Last &raquo;</a>
+            </li>
+            {% endif %}
+        </ul>
+    </nav>
+
+
+
+
+    {% endblock %}

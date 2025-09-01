@@ -1,0 +1,89 @@
+{% extends 'head.html' %} {% block start %}
+
+{{request.user}}
+
+<h1 style="text-align: center">Receipes page</h1>
+
+<div class="container mt-5">
+  <form
+    class="col-6 mx-auto card p-3 shadow-lg"
+    method="post"
+    enctype="multipart/form-data"
+  >
+    {% csrf_token %}
+    <div class="mb-3">
+      <label for="exampleInputEmail1" class="form-label">Receipe name</label>
+      <input
+        name="rname"
+        type="text"
+        class="form-control"
+        id="exampleInputEmail1"
+        aria-describedby="emailHelp"
+        required
+      />
+    </div>
+    <div class="mb-3">
+      <label for="exampleInputPassword1" class="form-label"
+        >Receipe Description</label
+      >
+      <textarea name="rdescription" id="" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+      <label for="exampleInputPassword1" class="form-label"
+        >Receipe Image</label
+      >
+      <input
+        name="rimage"
+        type="file"
+        class="form-control"
+        id="exampleInputEmail1"
+        aria-describedby="emailHelp"
+      />
+    </div>
+    <button type="submit" class="btn btn-success">Add Receipe</button>
+  
+
+  </form>
+
+  <div class="container mt-5">
+    <form action="" class="form-control" method="get">
+    <div class="mx-auto col-6">
+      <label for="exampleInputEmail1" class="form-label">Search Receipe</label>
+      <input name="rname" type="text" class="m-5" aria-describedby="emailHelp"/>
+      <button type="submit" class="btn btn-primary">Search</button>
+    </div>
+    </form>
+  </div>
+
+
+
+  <table class="table mt-5" border="1px">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">name</th>
+        <th scope="col">Description</th>
+        <th scope="col">image</th>
+        <th scope="col">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r  in receipes %}
+      <tr>
+        <th scope="row">{{forloop.counter}}</th>
+        <td>{{r.receipeName}}</td>
+        <td>{{r.receipeDescription}}</td>
+        <td>
+          <img src="/media/{{r.receipeImage}}" alt="" width="100">
+        </td>
+        <td>
+          <a href="/deleterecipe/{{r.id}}" class="btn btn-danger m-3">Delete</a>
+          <a href="/updatereceipe/{{r.id}}" class="btn btn-primary">update</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

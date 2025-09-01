@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>{{page}}</title>
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: #f0f2f5;
+        padding: 40px;
+      }
+
+      h1 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: #333;
+      }
+
+      table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 60%;
+        margin: auto;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: white;
+      }
+
+      th,
+      td {
+        padding: 15px 20px;
+        text-align: left;
+      }
+
+      th {
+        background-color: #4a90e2;
+        color: white;
+        font-size: 16px;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+
+      tr:hover {
+        background-color: #e6f0ff;
+        transition: background-color 0.3s ease;
+      }
+
+      td {
+        color: #333;
+        font-size: 15px;
+      }
+    </style>
+  </head>
+  <body>
+
+
+
+    <div class="container">
+      <h1>sent email</h1>
+      <a href="{% url 'send_email' %}" class="btn btn-success">send email</a>
+
+    </div>
+    <h1>Student Grades</h1>
+
+    <table>
+      <tr>
+        <th>Sr.no</th>
+        <th>Name</th>
+        <th>Age</th>
+        <th>Grade</th>
+        <th>can vote </th>
+      </tr>
+      {% for s in students %}
+      <tr>
+        <td>{{forloop.counter}}</td>
+        <td>{{s.name}}</td>
+        <td>{{s.age}}</td>
+        <td>{{s.grade}}</td>
+        <td>
+            {% if s.age >= 18 %} 👍
+            {% else %} 👎
+            {% endif %}
+        </td>
+        
+      </tr>
+      {% endfor %}
+    </table>
+
+    <h3>Text from backend</h3>
+    <p>{{text|truncatechars:50}}</p>
+
+    <h3>Fruits list</h3>
+    
+    <ol>
+        {% for f in fruits %}
+        <li>{{f}}</li>
+        {% endfor %}
+    </ol>
+
+    <h4>check apple is present or not</h4>
+    <p>
+        {% if 'mango' in fruits %}
+        yes
+        {% else %}
+        no
+        {% endif %}
+    </p>
+  </body>
+</html>
